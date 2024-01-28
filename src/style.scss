@@ -1,0 +1,55 @@
+:root {
+	font-size: 1px;
+}
+
+body {
+	font-size: 16rem;
+	padding-top: 2%;
+	background: antiquewhite;
+}
+
+$desktop: 1440px;
+$tablet: 1100px;
+$mobile: 430px;
+
+html {
+	scroll-behavior: smooth;
+	@media (max-width: $desktop) {
+		scroll-behavior: smooth;
+	}
+	@media (max-width: 768px) {
+		scroll-behavior: smooth;
+	}
+	@media (max-width: 360px) {
+		scroll-behavior: smooth;
+	}
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Roboto', sans-serif;
+	font-weight: 700;
+	list-style: none;
+	text-decoration: none;
+	transition: .3s;
+}
+
+.wrapper {
+	overflow: hidden;
+	min-height: 100%;
+}
+
+.container {
+	max-width: 1390rem;
+	margin: 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+
+	@media (max-width: $tablet) {
+		display: grid;
+		align-items: center;
+		justify-content: center;
+	}
+}

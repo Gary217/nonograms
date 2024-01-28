@@ -5,7 +5,6 @@
 body {
   font-size: 16rem;
   padding-top: 2%;
-  background: antiquewhite;
 }
 
 html {
@@ -55,4 +54,33 @@ html {
     align-items: center;
     justify-content: center;
   }
+}
+
+table {
+  width: 500px;
+  height: 400px;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+td {
+  border: 1px solid black;
+  padding: 8px;
+}
+
+th {
+  border: 1px solid black;
+  background: antiquewhite;
+  padding: 8px;
+}
+
+.table__img-container {
+  position: relative;
+  background: transparent;
+}
+.table__img {
+  width: 190px;
+  position: absolute;
+  left: -2px;
+  top: 15px;
 }/*# sourceMappingURL=style.css.map */

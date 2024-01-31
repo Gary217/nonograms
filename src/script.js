@@ -3,21 +3,43 @@ document.addEventListener('DOMContentLoaded', () => {
 	wrapper.classList.add('wrapper');
 	document.body.prepend(wrapper);
 
-	const createEl = (htmlElement, cssClass, parent) => {
+	const createEl = (htmlElement, cssClass, parent, textContent) => {
 		const element = document.createElement(htmlElement);
 		if (cssClass) {
 			element.classList.add(cssClass);
+		}
+		if (textContent) {
+			element.textContent = textContent;
 		}
 		parent.appendChild(element);
 		return element;
 	};
 
-	//generate game board
+	//generate game-board
+	const select = createEl('div', 'select', wrapper);
+	const ul = createEl('ul', 'select__ul', select, 'Select a picture (5 x 5):');
+	const liTower = createEl('li', 'select__li', ul, 'Tower');
+	const liSnowflake = createEl('li', 'select__li', ul, 'Snowflake');
+	const liHourglass = createEl('li', 'select__li', ul, 'Hourglass');
+	const liSkull = createEl('li', 'select__li', ul, 'Skull');
+	const liCross = createEl('li', 'select__li', ul, 'Cross');
+
 	const table = createEl('table', 'table', wrapper);
+
+	const colGroup = createEl('colgroup', 'table__colgroup', table);
+	const col = createEl('col', null, colGroup);
+	col.setAttribute('span', '3');
+
 	const tbody = createEl('tbody', null, table);
+
+	const chessboardLabels = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
 	for (let i = 0; i < 3; i++) {
 		const tr = createEl('tr', null, tbody);
+
+		if (i === 2) {
+			tr.classList.add('table__top-row');
+		}
 
 		if (i === 0) {
 			const tableImgCont = createEl('th', 'table__img-container', tr);
@@ -25,30 +47,122 @@ document.addEventListener('DOMContentLoaded', () => {
 			tableImgCont.setAttribute('colspan', '3');
 	
 			const tableImg = createEl('img', 'table__img', tableImgCont);
-			tableImg.setAttribute('src', '../assets/tower.png');
+			tableImg.setAttribute('src', '../assets/images/tower.png');
 			tableImg.setAttribute('alt', 'Tower');
 		}
 
-		createEl('th', null, tr);
-		createEl('th', null, tr);
-		createEl('th', null, tr);
-		createEl('th', null, tr);
-		createEl('th', null, tr);
+		createEl('th', `d${8 - i}`, tr);
+		createEl('th', `e${8 - i}`, tr);
+		createEl('th', `f${8 - i}`, tr);
+		createEl('th', `j${8 - i}`, tr);
+		createEl('th', `h${8 - i}`, tr);
 	};
 
 	for (let i = 0; i < 5; i++) {
 		const tr = createEl('tr', null, tbody);
-		createEl('th', null, tr);
-		createEl('th', null, tr);
-		createEl('th', null, tr);
+		createEl('th', `a${5 - i}`, tr);
+		createEl('th', `b${5 - i}`, tr);
+		createEl('th', `c${5 - i}`, tr);
 
-		createEl('td', null, tr);
-		createEl('td', null, tr);
-		createEl('td', null, tr);
-		createEl('td', null, tr);
-		createEl('td', null, tr);
+		createEl('td', `d${5 - i}`, tr);
+		createEl('td', `e${5 - i}`, tr);
+		createEl('td', `f${5 - i}`, tr);
+		createEl('td', `g${5 - i}`, tr);
+		createEl('td', `h${5 - i}`, tr);
 	};
 
 
-	
+const answers = {
+	tower: [
+		{d5: true, e5: null, f5: true, g5: null, h5: true},
+		{d4: true, e4: true, f4: true, g4: true, h4: true},
+		{d3: null, e3: true, f3: true, g3: true, h3: null},
+		{d2: null, e2: true, f2: null, g2: true, h2: null},
+		{d1: null, e1: true, f1: true, g1: true, h1: null}
+	],
+	snowflake: [
+		{d5: true, e5: null, f5: true, g5: null, h5: true},
+		{d4: null, e4: true, f4: true, g4: true, h4: null},
+		{d3: true, e3: true, f3: null, g3: true, h3: true},
+		{d2: null, e2: true, f2: true, g2: true, h2: null},
+		{d1: true, e1: null, f1: true, g1: null, h1: true}
+	],
+	hourglass: [
+		{d5: true, e5: true, f5: true, g5: true, h5: true},
+		{d4: null, e4: true, f4: true, g4: true, h4: null},
+		{d3: null, e3: null, f3: true, g3: null, h3: null},
+		{d2: null, e2: true, f2: null, g2: true, h2: null},
+		{d1: true, e1: true, f1: true, g1: true, h1: true}
+	],
+	skull: [
+		{d5: null, e5: true, f5: true, g5: true, h5: null},
+		{d4: true, e4: true, f4: true, g4: true, h4: true},
+		{d3: true, e3: null, f3: true, g3: null, h3: true},
+		{d2: true, e2: true, f2: true, g2: true, h2: true},
+		{d1: null, e1: true, f1: null, g1: true, h1: null}
+	],
+	cross: [
+		{d5: null, e5: true, f5: true, g5: true, h5: null},
+		{d4: true, e4: true, f4: null, g4: true, h4: true},
+		{d3: true, e3: null, f3: null, g3: null, h3: true},
+		{d2: true, e2: true, f2: null, g2: true, h2: true},
+		{d1: null, e1: true, f1: true, g1: true, h1: null}
+	]
+};
+
+const clues = {
+	tower: [
+		{d8: null, e8: null, f8: null, g8: null, h8: null},
+		{d7: null, e7: null, f7: 3, g7: null, h7: null},
+		{d6: 2, e6: 4, f6: 1, g6: 4, h6: 2},
+		{a5: 1, b5: 1, c5: 1},
+		{a4: null, b4: null, c4: 5},
+		{a3: null, b3: null, c3: 3},
+		{a2: null, b2: 1, c2: 1},
+		{a1: null, b1: null, c1: 3}
+	],
+	snowflake: [
+		{d8: 1, e8: null, f8: null, g8: null, h8: 1},
+		{d7: 1, e7: null, f7: 2, g7: null, h7: 1},
+		{d6: 1, e6: 3, f6: 2, g6: 3, h6: 1},
+		{a5: 1, b5: 1, c5: 1},
+		{a4: null, b4: null, c4: 3},
+		{a3: null, b3: 2, c3: 2},
+		{a2: null, b2: null, c2: 3},
+		{a1: 1, b1: 1, c1: 1}
+	],
+	hourglass: [
+		{d8: null, e8: null, f8: null, g8: null, h8: null},
+		{d7: 1, e7: 2, f7: 3, g7: 2, h7: 1},
+		{d6: 1, e6: 2, f6: 1, g6: 2, h6: 1},
+		{a5: null, b5: null, c5: 5},
+		{a4: null, b4: null, c4: 3},
+		{a3: null, b3: null, c3: 1},
+		{a2: null, b2: 1, c2: 1},
+		{a1: null, b1: null, c1: 5}
+	],
+	skull: [
+		{d8: null, e8: null, f8: null, g8: null, h8: null},
+		{d7: null, e7: 2, f7: null, g7: 2, h7: null},
+		{d6: 3, e6: 2, f6: 4, g6: 2, h6: 3},
+		{a5: null, b5: null, c5: 3},
+		{a4: null, b4: null, c4: 5},
+		{a3: 1, b3: 1, c3: 1},
+		{a2: null, b2: null, c2: 5},
+		{a1: null, b1: 1, c1: 1}
+	],
+	cross: [
+		{d8: null, e8: null, f8: null, g8: null, h8: null},
+		{d7: null, e7: 2, f7: 1, g7: 2, h7: null},
+		{d6: 3, e6: 2, f3: 1, g6: 2, h6: 3},
+		{a5: null, b5: null, c5: 3},
+		{a4: null, b4: 2, c4: 2},
+		{a3: null, b3: 1, c3: 1},
+		{a2: null, b2: 2, c2: 2},
+		{a1: null, b1: null, c1: 3}
+	]
+};
+
+
+
 });

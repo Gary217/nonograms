@@ -40,6 +40,8 @@ html {
 .wrapper {
   overflow: hidden;
   min-height: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .container {
@@ -74,6 +76,9 @@ th {
   padding: 8px;
 }
 
+.table {
+  border: 2px solid black;
+}
 .table__img-container {
   position: relative;
   background: transparent;
@@ -83,4 +88,24 @@ th {
   position: absolute;
   left: -2px;
   top: 15px;
+}
+.table__colgroup {
+  border: 2px solid black;
+}
+.table__top-row {
+  border-bottom: 2px solid black;
+}
+
+.select__ul {
+  gap: 10px;
+  display: grid;
+  font-size: 25px;
+  justify-items: end;
+}
+.select__li {
+  font-size: 20px;
+  cursor: pointer;
+}
+.select__li:hover {
+  color: tomato;
 }/*# sourceMappingURL=style.css.map */

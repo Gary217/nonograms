@@ -38,6 +38,8 @@ html {
 .wrapper {
 	overflow: hidden;
 	min-height: 100%;
+    display: flex;
+    align-items: center;
 }
 
 .container {
@@ -72,7 +74,7 @@ th {
 }
 
 .table {
-
+	border: 2px solid black;
 
 	&__img-container {
 		position: relative;
@@ -84,5 +86,33 @@ th {
 		position: absolute;
 		left: -2px;
 		top: 15px;
+	}
+
+	&__colgroup {
+		border: 2px solid black;
+	}
+
+	&__top-row {
+		border-bottom: 2px solid black;
+	}
+}
+
+.select {
+
+
+	&__ul {
+		gap: 10px;
+		display: grid;
+		font-size: 25px;
+		justify-items: end;
+	}
+
+	&__li {
+		font-size: 20px;
+		cursor: pointer;
+		
+		&:hover {
+			color: tomato;
+		}
 	}
 }

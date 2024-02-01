@@ -67,13 +67,17 @@ table {
 
 td {
   border: 1px solid black;
-  padding: 8px;
+  padding: 2px;
 }
 
 th {
   border: 1px solid black;
   background: antiquewhite;
   padding: 8px;
+}
+
+tr {
+  height: 50px;
 }
 
 .table {
@@ -108,4 +112,13 @@ th {
 }
 .select__li:hover {
   color: tomato;
+}
+
+.span {
+  height: 100%;
+  display: block;
+}
+
+.black {
+  background: black;
 }/*# sourceMappingURL=style.css.map */

@@ -32,8 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	const tbody = createEl('tbody', null, table);
 
-	const chessboardLabels = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
-
 	for (let i = 0; i < 3; i++) {
 		const tr = createEl('tr', null, tbody);
 
@@ -51,26 +49,38 @@ document.addEventListener('DOMContentLoaded', () => {
 			tableImg.setAttribute('alt', 'Tower');
 		}
 
-		createEl('th', `d${8 - i}`, tr);
-		createEl('th', `e${8 - i}`, tr);
-		createEl('th', `f${8 - i}`, tr);
-		createEl('th', `j${8 - i}`, tr);
-		createEl('th', `h${8 - i}`, tr);
+		const d = createEl('th', `d${8 - i}`, tr);
+		// createEl('span', 'span', d);
+		const e = createEl('th', `e${8 - i}`, tr);
+		// createEl('span', 'span', e);
+		const f = createEl('th', `f${8 - i}`, tr);
+		// createEl('span', 'span', f);
+		const g = createEl('th', `g${8 - i}`, tr);
+		// createEl('span', 'span', g);
+		const h = createEl('th', `h${8 - i}`, tr);
+		// createEl('span', 'span', h);
 	};
 
 	for (let i = 0; i < 5; i++) {
 		const tr = createEl('tr', null, tbody);
-		createEl('th', `a${5 - i}`, tr);
-		createEl('th', `b${5 - i}`, tr);
-		createEl('th', `c${5 - i}`, tr);
+		const a = createEl('th', `a${5 - i}`, tr);
+		// createEl('span', 'span', a);
+		const b = createEl('th', `b${5 - i}`, tr);
+		// createEl('span', 'span', b);
+		const c = createEl('th', `c${5 - i}`, tr);
+		// createEl('span', 'span', c);
 
-		createEl('td', `d${5 - i}`, tr);
-		createEl('td', `e${5 - i}`, tr);
-		createEl('td', `f${5 - i}`, tr);
-		createEl('td', `g${5 - i}`, tr);
-		createEl('td', `h${5 - i}`, tr);
+		const d = createEl('td', `d${5 - i}`, tr);
+		createEl('span', 'span', d);
+		const e = createEl('td', `e${5 - i}`, tr);
+		createEl('span', 'span', e);
+		const f = createEl('td', `f${5 - i}`, tr);
+		createEl('span', 'span', f);
+		const g = createEl('td', `g${5 - i}`, tr);
+		createEl('span', 'span', g);
+		const h = createEl('td', `h${5 - i}`, tr);
+		createEl('span', 'span', h);
 	};
-
 
 const answers = {
 	tower: [
@@ -163,6 +173,36 @@ const clues = {
 	]
 };
 
+for (let i = 0; i < answers.tower.length; i++) {
+	const towerObj = answers.tower[i];
 
+	for (let key in towerObj) {
+
+		if (towerObj.hasOwnProperty(key)) {
+			const value = towerObj[key];
+
+			if (value !== null) {
+				const find = document.querySelector(`.${key}`);
+				find.children[0].classList.add('black');
+			};
+		};
+	};
+};
+
+for (let i = 0; i < clues.tower.length; i++) {
+	const towerObj = clues.tower[i];
+
+	for (let key in towerObj) {
+
+		if (towerObj.hasOwnProperty(key)) {
+			const value = towerObj[key];
+
+			if (value !== null) {
+				const find = document.querySelector(`.${key}`);
+				find.textContent = value;
+			};
+		};
+	};
+};
 
 });

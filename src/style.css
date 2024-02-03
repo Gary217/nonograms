@@ -43,7 +43,8 @@ html {
 
 .bg-container {
   background: url(../assets/images/bg.png) no-repeat center/cover;
-  min-height: 740px;
+  height: 100vh;
+  min-height: 734px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -137,8 +138,8 @@ tr {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 500px;
-  height: 740px;
+  width: 490px;
+  height: 734px;
   display: grid;
   color: tomato;
   justify-items: center;

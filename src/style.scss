@@ -41,12 +41,14 @@ html {
 }
 
 .bg-container {
-	background: url(../assets/images/bg.png) no-repeat center / cover;
-	min-height: 740px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0 80px;
+	// min-height: 939px;
+	background: url(../assets/images/bg.png) no-repeat center/cover;
+    height: 100vh;
+    min-height: 734px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
 }
 
 .container {
@@ -150,8 +152,8 @@ tr {
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	width: 500px;
-	height: 740px;
+	width: 490px;
+    height: 734px;
 	display: grid;
 	color: tomato;
 	justify-items: center;

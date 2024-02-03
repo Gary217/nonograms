@@ -167,7 +167,7 @@ const clues = {
 	cross: [
 		{d8: null, e8: null, f8: null, g8: null, h8: null},
 		{d7: null, e7: 2, f7: 1, g7: 2, h7: null},
-		{d6: 3, e6: 2, f3: 1, g6: 2, h6: 3},
+		{d6: 3, e6: 2, f6: 1, g6: 2, h6: 3},
 		{a5: null, b5: null, c5: 3},
 		{a4: null, b4: 2, c4: 2},
 		{a3: null, b3: 1, c3: 1},
@@ -176,36 +176,61 @@ const clues = {
 	]
 };
 
-for (let i = 0; i < answers.tower.length; i++) {
-	const towerObj = answers.tower[i];
+//add start picture
+let answersItemContent = answers['tower'];
+let cluesItemContent = clues['tower'];
 
-	for (let key in towerObj) {
+const selectPicture = () => {
 
-		if (towerObj.hasOwnProperty(key)) {
-			const value = towerObj[key];
-
-			if (value !== null) {
+	for (let j = 0; j < answersItemContent.length; j++) {
+		const rowList = answersItemContent[j];
+	
+		for (let key in rowList) {
+	
+			if (rowList.hasOwnProperty(key)) {
+				const value = rowList[key];
 				const find = document.querySelector(`.${key}`);
-				find.children[0].classList.add('black');
+
+				if (value !== null) {
+					find.children[0].classList.add('black');
+				} else {
+					find.children[0].classList.remove('black');
+				};
 			};
 		};
 	};
+	
+	for (let k = 0; k < cluesItemContent.length; k++) {
+		const rowList = cluesItemContent[k];
+	
+		for (let key in rowList) {
+	
+			if (rowList.hasOwnProperty(key)) {
+				const value = rowList[key];
+				const find = document.querySelector(`.${key}`);
+	
+				if (value !== null) {
+					find.textContent = value;
+				} else {
+					find.textContent = null;
+				};
+			};
+		};
+	};
+
 };
+selectPicture();
 
-for (let i = 0; i < clues.tower.length; i++) {
-	const towerObj = clues.tower[i];
+//add select picture
+for (let i = 0; i < ul.children.length; i++) {
+	const ulChild = ul.children[i];
 
-	for (let key in towerObj) {
+	ulChild.addEventListener('click', () => {
+		answersItemContent = answers[ulChild.textContent.toLowerCase()];
+		cluesItemContent = clues[ulChild.textContent.toLowerCase()];
+		selectPicture();
+	});
 
-		if (towerObj.hasOwnProperty(key)) {
-			const value = towerObj[key];
-
-			if (value !== null) {
-				const find = document.querySelector(`.${key}`);
-				find.textContent = value;
-			};
-		};
-	};
 };
 
 //generate score-table

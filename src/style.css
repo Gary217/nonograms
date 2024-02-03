@@ -78,6 +78,9 @@ html {
   border-bottom: 2px solid black;
 }
 
+.mc {
+  background: white;
+}
 .mc__container {
   display: grid;
   gap: 20px;

@@ -15,8 +15,10 @@ document.addEventListener('DOMContentLoaded', () => {
 		return element;
 	};
 
-	//generate game-board
-	const select = createEl('div', 'select', wrapper);
+	const bgContainer = createEl('div', 'bg-container', wrapper);
+
+	//generate game-list
+	const select = createEl('div', 'select', bgContainer);
 	const ul = createEl('ul', 'select__ul', select, 'Select a picture (5 x 5):');
 	const liTower = createEl('li', 'select__li', ul, 'Tower');
 	const liSnowflake = createEl('li', 'select__li', ul, 'Snowflake');
@@ -24,7 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
 	const liSkull = createEl('li', 'select__li', ul, 'Skull');
 	const liCross = createEl('li', 'select__li', ul, 'Cross');
 
-	const table = createEl('table', 'table', wrapper);
+	//generate game-board
+	const table = createEl('table', 'table', bgContainer);
 
 	const colGroup = createEl('colgroup', 'table__colgroup', table);
 	const col = createEl('col', null, colGroup);
@@ -40,13 +43,13 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 
 		if (i === 0) {
-			const tableImgCont = createEl('th', 'table__img-container', tr);
-			tableImgCont.setAttribute('rowspan', '3');
-			tableImgCont.setAttribute('colspan', '3');
+			const mergedСell = createEl('th', 'mc', tr);
+			mergedСell.setAttribute('rowspan', '3');
+			mergedСell.setAttribute('colspan', '3');
+			const mcContainer = createEl('div', 'mc__container', mergedСell);
 	
-			const tableImg = createEl('img', 'table__img', tableImgCont);
-			tableImg.setAttribute('src', '../assets/images/tower.png');
-			tableImg.setAttribute('alt', 'Tower');
+			const mcStopwatch = createEl('div', 'mc__stopwatch', mcContainer, '00:00');
+			const mcButton = createEl('button', 'mc__btn', mcContainer, 'Reset game!');
 		}
 
 		const d = createEl('th', `d${8 - i}`, tr);
@@ -204,5 +207,18 @@ for (let i = 0; i < clues.tower.length; i++) {
 		};
 	};
 };
+
+//generate score-table
+const score = createEl('div', 'score', bgContainer);
+const scoreUl = createEl('ul', 'score__ul', score, 'Score Table:');
+
+for (let i = 0; i < 5; i++) {
+	createEl('li', 'score__li', scoreUl, `${i + 1}) `);
+}
+
+//ganerate modal
+const modal = createEl('div', 'modal', bgContainer);
+const modalText = createEl('h2', 'modal__text', modal, "Great! You have solved the nonogram!");
+const modalButton = createEl('button', 'modal__button', modal, "Continue!");
 
 });

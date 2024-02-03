@@ -4,7 +4,6 @@
 
 body {
 	font-size: 16rem;
-	padding-top: 2%;
 }
 
 $desktop: 1440px;
@@ -38,8 +37,16 @@ html {
 .wrapper {
 	overflow: hidden;
 	min-height: 100%;
-    display: flex;
-    align-items: center;
+
+}
+
+.bg-container {
+	background: url(../assets/images/bg.png) no-repeat center / cover;
+	min-height: 740px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 80px;
 }
 
 .container {
@@ -55,42 +62,11 @@ html {
 	}
 }
 
-table {
-	width: 500px;
-    height: 400px;
-	margin: 0 auto;
-	border-collapse: collapse;
-}
-
-td {
-	border: 1px solid black;
-	padding: 2px;
-}
-
-th {
-	border: 1px solid black;
-	background: antiquewhite;
-	padding: 8px;
-}
-
-tr {
-    height: 50px;
-}
-
 .table {
+	width: 490px;
+	height: 450px;
+	border-collapse: collapse;
 	border: 2px solid black;
-
-	&__img-container {
-		position: relative;
-		background: transparent;
-	}
-
-	&__img {
-		width: 190px;
-		position: absolute;
-		left: -2px;
-		top: 15px;
-	}
 
 	&__colgroup {
 		border: 2px solid black;
@@ -101,8 +77,45 @@ tr {
 	}
 }
 
-.select {
+.mc {
 
+
+	&__container {
+		display: grid;
+		gap: 20px;
+		justify-items: center;
+	}
+
+	&__stopwatch {
+		font-size: 38px;
+	}
+
+	&__btn {
+
+	}
+}
+
+td {
+	border: 1px solid black;
+	padding: 2px;
+	background: white;
+}
+
+th {
+	border: 1px solid black;
+	background: antiquewhite;
+	padding: 8px;
+	width: 61px;
+}
+
+tr {
+	height: 56px;
+}
+
+.select {
+	color: white;
+	max-width: 300px;
+	width: 100%;
 
 	&__ul {
 		gap: 10px;
@@ -123,9 +136,42 @@ tr {
 
 .span {
 	height: 100%;
-    display: block;
+	display: block;
 }
 
 .black {
 	background: black;
+}
+
+.modal {
+	visibility: hidden;
+	background: url(../assets/images/win.jpg) center center / contain;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 500px;
+	height: 740px;
+	display: grid;
+	color: tomato;
+	justify-items: center;
+	align-content: space-between;
+	padding: 11px 23px 88px;
+	font-size: 36px;
+}
+
+.score {
+	color: white;
+	max-width: 300px;
+	width: 100%;
+
+	&__ul {
+		display: grid;
+		gap: 10px;
+		font-size: 25px;
+	}
+
+	&__li {
+		font-size: 20px;
+	}
 }

@@ -183,30 +183,25 @@ let cluesItemContent = clues['tower'];
 const selectPicture = () => {
 
 	for (let j = 0; j < answersItemContent.length; j++) {
-		const rowList = answersItemContent[j];
+		const itemRow = answersItemContent[j];
 	
-		for (let key in rowList) {
+		for (let key in itemRow) {
 	
-			if (rowList.hasOwnProperty(key)) {
-				const value = rowList[key];
+			if (itemRow.hasOwnProperty(key)) {
+				const value = itemRow[key];
 				const find = document.querySelector(`.${key}`);
-
-				if (value !== null) {
-					find.children[0].classList.add('black');
-				} else {
-					find.children[0].classList.remove('black');
-				};
+				find.dataset.value = value;
 			};
 		};
 	};
 	
 	for (let k = 0; k < cluesItemContent.length; k++) {
-		const rowList = cluesItemContent[k];
+		const itemRow = cluesItemContent[k];
 	
-		for (let key in rowList) {
+		for (let key in itemRow) {
 	
-			if (rowList.hasOwnProperty(key)) {
-				const value = rowList[key];
+			if (itemRow.hasOwnProperty(key)) {
+				const value = itemRow[key];
 				const find = document.querySelector(`.${key}`);
 	
 				if (value !== null) {
@@ -233,17 +228,59 @@ for (let i = 0; i < ul.children.length; i++) {
 
 };
 
+//ganerate modal
+const modal = createEl('div', 'modal', bgContainer);
+const modalText = createEl('h2', 'modal__text', modal, "Great! You have solved the nonogram!");
+const modalButton = createEl('button', 'modal__button', modal, "Continue!");
+modalButton.addEventListener('click', () => {
+	modal.style.visibility = 'hidden';
+});
+
+
+const letters = ['d', 'e', 'f', 'g', 'h'];
+const numbers = [5, 4, 3, 2, 1];
+
+//func
+const checkModalConditions = () => {
+	for (let i = 0; i < letters.length; i++) {
+		for (let j = 0; j < numbers.length; j++) {
+			const find = document.querySelector(`.${letters[i]}${numbers[j]}`);
+			const findSpan = find.children[0];
+
+			if ((find.dataset.value === 'true' && !findSpan.classList.contains('black')) ||
+				(find.dataset.value === 'null' && findSpan.classList.contains('black'))) {
+				return false;
+			}
+		}
+	}
+	return true;
+};
+
+//add click-logic
+for (let i = 0; i < letters.length; i++) {
+	for (let j = 0; j < numbers.length; j++) {
+		const find = document.querySelector(`.${letters[i]}${numbers[j]}`);
+		const findSpan = find.children[0];
+
+		find.addEventListener('click', () => {
+			findSpan.classList.toggle('black');
+
+			if (checkModalConditions()) {
+                modal.style.visibility = 'visible';
+            }
+
+		});
+			
+
+	};
+};
+
 //generate score-table
 const score = createEl('div', 'score', bgContainer);
 const scoreUl = createEl('ul', 'score__ul', score, 'Score Table:');
 
 for (let i = 0; i < 5; i++) {
 	createEl('li', 'score__li', scoreUl, `${i + 1}) `);
-}
-
-//ganerate modal
-const modal = createEl('div', 'modal', bgContainer);
-const modalText = createEl('h2', 'modal__text', modal, "Great! You have solved the nonogram!");
-const modalButton = createEl('button', 'modal__button', modal, "Continue!");
+};
 
 });

@@ -7,10 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
 		const element = document.createElement(htmlElement);
 		if (cssClass) {
 			element.classList.add(cssClass);
-		}
+		};
 		if (textContent) {
 			element.textContent = textContent;
-		}
+		};
 		parent.appendChild(element);
 		return element;
 	};
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		if (i === 2) {
 			tr.classList.add('table__top-row');
-		}
+		};
 
 		if (i === 0) {
 			const mergedСell = createEl('th', 'mc', tr);
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	
 			const mcStopwatch = createEl('div', 'mc__stopwatch', mcContainer, '00:00');
 			const mcButton = createEl('button', 'mc__btn', mcContainer, 'Reset game!');
-		}
+		};
 
 		const d = createEl('th', `d${8 - i}`, tr);
 		// createEl('span', 'span', d);
@@ -212,7 +212,6 @@ const selectPicture = () => {
 			};
 		};
 	};
-
 };
 selectPicture();
 
@@ -236,11 +235,10 @@ modalButton.addEventListener('click', () => {
 	modal.style.visibility = 'hidden';
 });
 
-
+//check modal conditions
 const letters = ['d', 'e', 'f', 'g', 'h'];
 const numbers = [5, 4, 3, 2, 1];
 
-//func
 const checkModalConditions = () => {
 	for (let i = 0; i < letters.length; i++) {
 		for (let j = 0; j < numbers.length; j++) {
@@ -250,28 +248,43 @@ const checkModalConditions = () => {
 			if ((find.dataset.value === 'true' && !findSpan.classList.contains('black')) ||
 				(find.dataset.value === 'null' && findSpan.classList.contains('black'))) {
 				return false;
-			}
-		}
-	}
+			};
+		};
+	};
 	return true;
 };
 
-//add click-logic
+//add win logic
 for (let i = 0; i < letters.length; i++) {
 	for (let j = 0; j < numbers.length; j++) {
 		const find = document.querySelector(`.${letters[i]}${numbers[j]}`);
 		const findSpan = find.children[0];
 
+		find.addEventListener('contextmenu', (event) => {
+			event.preventDefault();
+			findSpan.classList.toggle('cross');
+			if (findSpan.classList.contains('cross')) {
+				findSpan.textContent = "✗";
+				findSpan.classList.remove('black');
+			} else {
+				findSpan.textContent = null;
+			}
+			if (checkModalConditions()) {
+				modal.style.visibility = 'visible';
+			};
+		});
+
 		find.addEventListener('click', () => {
 			findSpan.classList.toggle('black');
+			if (findSpan.classList.contains('black')) {
+				findSpan.classList.remove('cross');
+				findSpan.textContent = null;
+			}
 
 			if (checkModalConditions()) {
-                modal.style.visibility = 'visible';
-            }
-
+				modal.style.visibility = 'visible';
+			};
 		});
-			
-
 	};
 };
 

@@ -90,9 +90,11 @@ html {
   font-size: 38px;
 }
 td {
+  position: relative;
   border: 1px solid black;
   padding: 2px;
   background: white;
+  width: 61px;
 }
 
 th {
@@ -128,10 +130,20 @@ tr {
 .span {
   height: 100%;
   display: block;
+  transition: 0s;
 }
 
 .black {
   background: black;
+}
+
+.cross {
+  color: brown;
+  font-size: 49px;
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  transform: translate(-50%, -50%);
 }
 
 .modal {

@@ -179,6 +179,7 @@ const clues = {
 //add start picture
 let answersItemContent = answers['tower'];
 let cluesItemContent = clues['tower'];
+ul.children[0].classList.add('red');
 
 const selectPicture = () => {
 
@@ -222,6 +223,10 @@ for (let i = 0; i < ul.children.length; i++) {
 	ulChild.addEventListener('click', () => {
 		answersItemContent = answers[ulChild.textContent.toLowerCase()];
 		cluesItemContent = clues[ulChild.textContent.toLowerCase()];
+        for (let j = 0; j < ul.children.length; j++) {
+            ul.children[j].classList.remove('red');
+        }
+		ulChild.classList.add('red');
 		selectPicture();
 	});
 

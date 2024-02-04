@@ -7,18 +7,15 @@ body {
 }
 
 $desktop: 1440px;
-$tablet: 1100px;
-$mobile: 430px;
+$tablet: 1069px;
+$mobile: 500px;
 
 html {
 	scroll-behavior: smooth;
 	@media (max-width: $desktop) {
 		scroll-behavior: smooth;
 	}
-	@media (max-width: 768px) {
-		scroll-behavior: smooth;
-	}
-	@media (max-width: 360px) {
+	@media (max-width: 500px) {
 		scroll-behavior: smooth;
 	}
 }
@@ -48,7 +45,15 @@ html {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 80px;
+	padding: 0 5px;
+
+	@media (max-width: $tablet) {
+		display: grid;
+		justify-content: center;
+		justify-items: center;
+		min-height: 1000px;
+	}
+
 }
 
 .container {
@@ -118,7 +123,7 @@ tr {
 
 .select {
 	color: white;
-	max-width: 300px;
+	max-width: 265px;
 	width: 100%;
 
 	&__ul {
@@ -126,6 +131,10 @@ tr {
 		display: grid;
 		font-size: 25px;
 		justify-items: end;
+
+		@media (max-width: $tablet) {
+			justify-items: center;
+		}
 	}
 
 	&__li {
@@ -136,6 +145,10 @@ tr {
 			color: tomato;
 		}
 	}
+}
+
+.red {
+	color: tomato;
 }
 
 .span {
@@ -176,7 +189,7 @@ tr {
 
 .score {
 	color: white;
-	max-width: 300px;
+	max-width: 265px;
 	width: 100%;
 
 	&__ul {

@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+	//alert('Привет друг!)\nЯ очень стараюсь на курсе, и отдаю на это всё своё время. Но этого не достаточно. Был бы очень тебе благодарен, если бы ты дал мне немного времени, и мы бы обсудили это в discord.\nХорошего дня! =)');
 	const wrapper = document.createElement('div');
 	wrapper.classList.add('wrapper');
 	document.body.prepend(wrapper);
@@ -16,6 +17,21 @@ document.addEventListener('DOMContentLoaded', () => {
 	};
 
 	const bgContainer = createEl('div', 'bg-container', wrapper);
+
+	//add audio
+	const audioBlack = createEl('audio', null, bgContainer);
+	audioBlack.setAttribute('src', '..//assets/sounds/black.mp3');
+	const audioCross = createEl('audio', null, bgContainer);
+	audioCross.setAttribute('src', '..//assets/sounds/x.mp3');
+	const audioEmpty = createEl('audio', null, bgContainer);
+	audioEmpty.setAttribute('src', '..//assets/sounds/empty.mp3');
+	const audioWin = createEl('audio', null, bgContainer);
+	audioWin.setAttribute('src', '..//assets/sounds/win.mp3');
+	const audioSol = createEl('audio', null, bgContainer);
+	audioSol.setAttribute('src', '..//assets/sounds/solution.mp3');
+	const audioBtns = createEl('audio', null, bgContainer);
+	audioBtns.setAttribute('src', '..//assets/sounds/buttons.mp3');
+	
 
 	//generate game-list
 	const select = createEl('div', 'select', bgContainer);
@@ -227,6 +243,8 @@ for (let i = 0; i < ul.children.length; i++) {
             ul.children[j].classList.remove('red');
         }
 		ulChild.classList.add('red');
+		audioBtns.currentTime = 0;
+		audioBtns.play();
 		selectPicture();
 	});
 
@@ -268,26 +286,49 @@ for (let i = 0; i < letters.length; i++) {
 		find.addEventListener('contextmenu', (event) => {
 			event.preventDefault();
 			findSpan.classList.toggle('cross');
+			audioCross.currentTime = 0;
+			audioCross.play();
+
 			if (findSpan.classList.contains('cross')) {
 				findSpan.textContent = "✗";
 				findSpan.classList.remove('black');
 			} else {
 				findSpan.textContent = null;
 			}
+
+			if (!findSpan.classList.contains('cross')) {
+				audioCross.pause();
+				audioEmpty.currentTime = 0;
+				audioEmpty.play()
+			};
+
 			if (checkModalConditions()) {
 				modal.style.visibility = 'visible';
+				audioWin.currentTime = 0;
+				audioWin.play();
 			};
 		});
 
 		find.addEventListener('click', () => {
 			findSpan.classList.toggle('black');
+			audioBlack.currentTime = 0;
+			audioBlack.play();
+
 			if (findSpan.classList.contains('black')) {
 				findSpan.classList.remove('cross');
 				findSpan.textContent = null;
-			}
+			};
+
+			if (!findSpan.classList.contains('black')) {
+				audioBlack.pause();
+				audioEmpty.currentTime = 0;
+				audioEmpty.play()
+			};
 
 			if (checkModalConditions()) {
 				modal.style.visibility = 'visible';
+				audioWin.currentTime = 0;
+				audioWin.play();
 			};
 		});
 	};
@@ -306,6 +347,8 @@ const msButton = document.querySelector('.mc__btn');
 msButton.addEventListener('click', () => {
 	const span = document.querySelectorAll('.span');
 	span.forEach((value) => {
+		audioBtns.currentTime = 0;
+		audioBtns.play();
 		value.classList.remove('cross');
 		value.classList.remove('black');
 		value.textContent = null;

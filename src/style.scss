@@ -38,13 +38,12 @@ html {
 }
 
 .bg-container {
-	// min-height: 939px;
 	background: url(../assets/images/bg.png) no-repeat center/cover;
-    height: 100vh;
-    min-height: 734px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+	height: 100vh;
+	min-height: 734px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 	padding: 0 5px;
 
 	@media (max-width: $tablet) {
@@ -67,6 +66,12 @@ html {
 		align-items: center;
 		justify-content: center;
 	}
+}
+
+.table-container {
+	display: grid;
+	justify-items: center;
+	gap: 20px;
 }
 
 .table {
@@ -163,11 +168,11 @@ tr {
 
 .cross {
 	color: brown;
-    font-size: 49px;
-    position: absolute;
-    left: 50%;
-    top: 32%;
-    transform: translate(-50%, -50%);
+	font-size: 49px;
+	position: absolute;
+	left: 50%;
+	top: 32%;
+	transform: translate(-50%, -50%);
 }
 
 .modal {
@@ -178,7 +183,7 @@ tr {
 	left: 50%;
 	transform: translate(-50%, -50%);
 	width: 490px;
-    height: 734px;
+	height: 734px;
 	display: grid;
 	color: tomato;
 	justify-items: center;

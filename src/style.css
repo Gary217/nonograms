@@ -68,6 +68,12 @@ html {
   }
 }
 
+.table-container {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
 .table {
   width: 490px;
   height: 450px;

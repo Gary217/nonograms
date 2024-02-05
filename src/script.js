@@ -301,4 +301,15 @@ for (let i = 0; i < 5; i++) {
 	createEl('li', 'score__li', scoreUl, `${i + 1}) `);
 };
 
+//add reset-button logic
+const msButton = document.querySelector('.mc__btn');
+msButton.addEventListener('click', () => {
+	const span = document.querySelectorAll('.span');
+	span.forEach((value) => {
+		value.classList.remove('cross');
+		value.classList.remove('black');
+		value.textContent = null;
+	});
+});
+
 });

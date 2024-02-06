@@ -14,6 +14,7 @@ html {
     scroll-behavior: smooth;
   }
 }
+
 @media (max-width: 500px) {
   html {
     scroll-behavior: smooth;
@@ -60,12 +61,14 @@ html {
   display: flex;
   flex-wrap: wrap;
 }
+
 @media (max-width: 1069px) {
   .container {
     display: grid;
     align-items: center;
     justify-content: center;
   }
+
 }
 
 .table-container {

@@ -15,6 +15,7 @@ html {
 	@media (max-width: $desktop) {
 		scroll-behavior: smooth;
 	}
+
 	@media (max-width: 500px) {
 		scroll-behavior: smooth;
 	}
@@ -34,7 +35,6 @@ html {
 .wrapper {
 	overflow: hidden;
 	min-height: 100%;
-
 }
 
 .bg-container {
@@ -52,7 +52,6 @@ html {
 		justify-items: center;
 		min-height: 1000px;
 	}
-
 }
 
 .container {

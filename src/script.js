@@ -19,17 +19,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	//add audio
 	const audioBlack = createEl('audio', null, bgContainer);
-	audioBlack.setAttribute('src', '..//assets/sounds/black.mp3');
+	audioBlack.setAttribute('src', './assets/sounds/black.mp3');
 	const audioCross = createEl('audio', null, bgContainer);
-	audioCross.setAttribute('src', '..//assets/sounds/x.mp3');
+	audioCross.setAttribute('src', './assets/sounds/x.mp3');
 	const audioEmpty = createEl('audio', null, bgContainer);
-	audioEmpty.setAttribute('src', '..//assets/sounds/empty.mp3');
+	audioEmpty.setAttribute('src', './assets/sounds/empty.mp3');
 	const audioWin = createEl('audio', null, bgContainer);
-	audioWin.setAttribute('src', '..//assets/sounds/win.mp3');
+	audioWin.setAttribute('src', './assets/sounds/win.mp3');
 	const audioSol = createEl('audio', null, bgContainer);
-	audioSol.setAttribute('src', '..//assets/sounds/solution.mp3');
+	audioSol.setAttribute('src', './assets/sounds/solution.mp3');
 	const audioBtns = createEl('audio', null, bgContainer);
-	audioBtns.setAttribute('src', '..//assets/sounds/buttons.mp3');
+	audioBtns.setAttribute('src', './assets/sounds/buttons.mp3');
 	
 
 	//generate game-list
